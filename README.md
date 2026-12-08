@@ -20,7 +20,7 @@ Embed them everywhere in emails, pdf reports, chat bots...!
 
 [![Maven Central](http://img.shields.io/maven-central/v/com.image-charts/image-charts.svg?style=flat)](https://mvnrepository.com/artifact/com.image-charts/image-charts)
 
-Requirements: Java 6+
+Requirements: Java 8+
 
 Maven:
 ```xml

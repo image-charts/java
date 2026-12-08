@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 
+import java.io.DataInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -42,6 +43,16 @@ public class ImageChartsTest {
   void waitBetweenTests() throws InterruptedException {
     // Add 3000ms delay between tests to avoid 429 rate limiting
     Thread.sleep(3000);
+  }
+
+  @Test
+  @DisplayName("build - the SDK is compiled for Java 8, the minimum the README announces")
+  void compiledForJava8() throws IOException {
+    try (DataInputStream bytecode = new DataInputStream(ImageCharts.class.getResourceAsStream("ImageCharts.class"))) {
+      bytecode.readInt(); // magic number
+      bytecode.readUnsignedShort(); // minor version
+      assertEquals(52, bytecode.readUnsignedShort());
+    }
   }
 
   @Test
@@ -152,6 +163,8 @@ public class ImageChartsTest {
     String dataURI = createImageCharts().cht("p").chd("t:1,2,3").chs("2x2").toDataURI();
 
     assertEquals("data:image/png;base64,iVBORw0K", dataURI.substring(0, 30));
+    // The basic decoder rejects line breaks.
+    java.util.Base64.getDecoder().decode(dataURI.substring(dataURI.indexOf(',') + 1));
   }
 
   @Test
